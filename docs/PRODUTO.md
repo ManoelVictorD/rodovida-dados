@@ -16,3 +16,12 @@ rotulada separados.
 - Nenhum dado sai do dispositivo sem necessidade declarada.
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## Produto, persona e métricas (ESP-01)
+
+Jobs-to-be-done (JTBD): Quando decido rota, horário ou fiscalização, quero a leitura reproduzível do que a PRF publicou, para decidir com fato e ausência declarada, sem número inventado.
+
+Métrica North Star: Perguntas respondidas em uma tela com fonte, recorte e exportação aberta.
+
+Métrica de guarda: Fato, ausência declarada e demonstração rotulada nunca se misturam.
+
