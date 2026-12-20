@@ -37,3 +37,17 @@ def test_relatorio_csp_sem_unsafe_inline_e_hash_confere():
     esperado = "sha256-" + base64.b64encode(
         hashlib.sha256(estilo.encode("utf-8")).digest()).decode("ascii")
     assert f"style-src '{esperado}'" in relatorio
+
+
+def test_frame_buster_servido_nas_paginas_do_pages():
+    """Compensação citada em .zap/rules.tsv (10020) tem que existir de
+    verdade: script no head de toda página servida em docs/."""
+    script = RAIZ / "docs" / "frame-buster.js"
+    assert script.is_file()
+    assert "window.top !== window.self" in script.read_text("utf-8")
+    paginas = sorted((RAIZ / "docs").glob("*.html"))
+    assert len(paginas) >= 3
+    for pagina in paginas:
+        html = pagina.read_text("utf-8")
+        assert '<script src="frame-buster.js"></script>' in html.split(
+            "</head>")[0], pagina.name
