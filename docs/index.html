@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Rodovida em Dados: a Operação Rodovida 2026/2027 da PRF (11/12/2026 a 14/02/2027) em análise reproduzível DuckDB e Polars. Dezembro é o mês com mais sinistros e a velocidade lidera as infrações, com recorte declarado e ingestão do microdado aberto pronta.">
+<title>Rodovida em Dados: dezembro é o mês do risco nas rodovias federais</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Rodovida em Dados">
+<meta property="og:description" content="Operação Rodovida 2026/2027 em dados: dezembro lidera os sinistros, velocidade lidera as infrações, recorte declarado sem inventar número.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="placa-rodovia">
+  <p class="placa-chapeu">Rodovias federais · Operação Rodovida 2026/2027 · PRF, 11/12/2026</p>
+  <h1>Rodovida <span>em Dados</span></h1>
+  <p class="resumo-placa">A Polícia Rodoviária Federal iniciou em
+  <strong>11/12/2026</strong> a Operação Rodovida 2026/2027, que vai
+  até <strong>14/02/2027</strong>. O motivo está no calendário:
+  <strong>dezembro foi o mês com mais sinistros</strong> nas
+  rodovias federais em 2024 e em 2025, e o <strong>excesso de
+  velocidade</strong> liderou as infrações da temporada passada,
+  com <strong>mais de 2 milhões</strong> de ocorrências. Esta página
+  junta o que a fonte publicou, declara o recorte que ainda falta e
+  deixa o pipeline pronto para o microdado aberto.</p>
+</header>
+
+<main id="conteudo">
+<nav class="marcos-km" aria-label="Seções">
+  <a href="#manchete">km 0 · O fato</a>
+  <a href="#recortes">km 1 · Recortes</a>
+  <a href="#dezembro">km 2 · Dezembro</a>
+  <a href="#explorador">km 3 · Explorador</a>
+  <a href="metodologia.html">Metodologia</a>
+  <a href="fontes.html">Fontes</a>
+</nav>
+
+<section id="manchete" class="trecho">
+  <h2><span class="marco">km 0</span> O fato publicado</h2>
+  <div class="placas-resumo">
+    <article class="placa-numero"><b>66 dias</b><p>de operação, de
+    11/12/2026 a 14/02/2027, contando o primeiro e o último dia.
+    A janela cobre Natal, Ano Novo, férias e Carnaval.</p></article>
+    <article class="placa-numero alerta"><b>Dezembro</b><p>foi o mês
+    com mais sinistros nas rodovias federais em 2024 e em 2025,
+    segundo a PRF. É o mês que a operação precisa vencer.</p></article>
+    <article class="placa-numero pare"><b>+ de 2 milhões</b><p>de
+    infrações por excesso de velocidade na temporada passada, o
+    tipo que mais autua nas rodovias federais. Valor publicado
+    como piso, não como total exato.</p></article>
+  </div>
+  <p class="nota-faixa">Fonte de todos os fatos desta seção:
+  Polícia Rodoviária Federal, divulgação da Operação Rodovida
+  2026/2027 em 11/12/2026, snapshot versionado em
+  <code>data/raw/</code> com fonte e data por linha.</p>
+</section>
+
+<section id="recortes" class="trecho">
+  <h2><span class="marco">km 1</span> O recorte, declarado sem inventar</h2>
+  <p>O comunicado publica o total e a liderança, mas não abre
+  sinistros por UF, por rodovia ou por mês. Em vez de preencher o
+  buraco com número inventado, cada recorte entra com status
+  próprio: publicado, publicado só qualitativo ou aguardando o
+  microdado aberto da PRF, cuja ingestão já está pronta e testada
+  neste repositório.</p>
+  <div id="lista-recortes">
+    <p class="carregando-faixa" role="status">Carregando os recortes…</p>
+    <div class="carregando-faixa-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section id="dezembro" class="trecho">
+  <h2><span class="marco">km 2</span> Dezembro contra o resto do ano</h2>
+  <p><strong>Atenção ao rótulo:</strong> o gráfico abaixo usa a
+  série de <strong>demonstração do pipeline</strong>, sintética e
+  com semente fixa, só para mostrar como o recorte funciona. Ela
+  <strong>não é dado da PRF</strong>. O fato da PRF é qualitativo:
+  dezembro liderou os sinistros em 2024 e em 2025. Quando o
+  microdado aberto for ingerido, o mesmo gráfico passa a mostrar a
+  série oficial, sem mudar o código do recorte.</p>
+  <div id="grafico-meses" role="img" aria-label="Gráfico de barras da série de demonstração de sinistros por mês, com dezembro em destaque"></div>
+  <p id="veredito-dezembro" class="veredito-faixa" aria-live="polite"></p>
+  <ul id="lista-premissas"></ul>
+</section>
+
+<section id="explorador" class="trecho">
+  <h2><span class="marco">km 3</span> Explorador dos recortes de demonstração</h2>
+  <p>Escolha a dimensão e veja o ranking da série de demonstração:
+  por UF, por rodovia, por tipo de infração ou por mês. Na
+  demonstração, a velocidade também lidera as infrações,
+  espelhando o fato publicado, sem fingir que o número sintético é
+  o número da PRF.</p>
+  <label class="dimensao-campo">Dimensão do recorte
+    <select id="dimensao-select"></select>
+  </label>
+  <p id="erro-explorador" class="erro-faixa" aria-live="polite"></p>
+  <div id="resultado-explorador" aria-live="polite">
+    <p class="carregando-faixa" role="status">Carregando o explorador…</p>
+  </div>
+  <div id="grafico-explorador" role="img" aria-label="Gráfico de barras do ranking da dimensão escolhida na série de demonstração"></div>
+  <div class="exportacoes-faixa">
+    <button id="exportar-csv" type="button">Exportar agregados de demonstração (CSV)</button>
+    <button id="exportar-json" type="button">Exportar métricas (JSON)</button>
+    <button id="exportar-texto" type="button">Exportar resumo (texto)</button>
+  </div>
+  <p class="nota-faixa">Exportação gerada no seu navegador, sem
+  coleta. No repositório também há CSV e Parquet em
+  <code>data/processed/</code>, sempre com a origem de demonstração
+  declarada. Para reproduzir tudo do zero:
+  <code>python scripts/reproduzir.py</code>. Para ingerir o
+  microdado aberto da PRF:
+  <code>python scripts/ingerir_prf.py arquivo.csv</code>.</p>
+</section>
+
+<section class="trecho ressalva-faixa">
+  <h2>O que esta análise não prova</h2>
+  <ul>
+    <li>Não publica sinistro por UF ou rodovia: o comunicado de
+    11/12/2026 não abre esse recorte e nenhum número foi inventado
+    para preencher o buraco.</li>
+    <li>A série de demonstração é sintética. Ela prova que o
+    pipeline calcula o recorte, não que a estrada se comporte
+    daquele jeito.</li>
+    <li>Mais de 2 milhões é piso publicado das infrações de
+    velocidade da temporada passada, não o total exato nem o
+    número da operação atual.</li>
+    <li>Sinistro não é só contagem: gravidade, mortes e feridos
+    exigem o microdado e entram no mesmo caminho de ingestão.</li>
+  </ul>
+  <p id="conclusao-faixa" class="conclusao-faixa"></p>
+</section>
+</main>
+
+<footer>
+  <p>Pipeline reproduzível DuckDB + Polars · snapshot, notebook e
+  exportações no repositório ·
+  <a href="https://github.com/ManoelVictorD/rodovida-dados">github.com/ManoelVictorD/rodovida-dados</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="csp-report.js" defer></script>
+</body>
+</html>

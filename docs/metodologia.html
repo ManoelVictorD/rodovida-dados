@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Metodologia do Rodovida em Dados: fato publicado, recorte aguardando microdado e demonstração sintética separados, snapshot versionado, ingestão do microdado aberto da PRF e cross-check DuckDB e Polars.">
+<title>Metodologia: Rodovida em Dados</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta name="theme-color" content="#14532d">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <p class="chapeu">Placa de rodovia · método</p>
+  <h1>Metodologia</h1>
+  <nav class="marcos-km" aria-label="Seções">
+    <a href="index.html">A operação</a>
+    <a href="fontes.html">Fontes</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="folha">
+  <h2>Três origens, nunca misturadas</h2>
+  <p>Este projeto separa três origens em toda saída. <strong>Fato
+  publicado</strong> é só o agregado do comunicado da PRF de
+  11/12/2026. <strong>Recorte aguardando microdado</strong> é o que
+  o comunicado não abre por UF, rodovia ou mês, declarado como
+  ausência, nunca como zero. <strong>Demonstração do pipeline</strong>
+  é série sintética com semente fixa, rotulada em toda tabela e
+  gráfico, que exercita os recortes sem fingir ser dado da PRF.</p>
+  <h2>Snapshot versionado, fonte por linha</h2>
+  <p>Os parâmetros vivem em <code>data/raw/parametros.csv</code> e os
+  recortes em <code>data/raw/recortes.csv</code>. Cada linha carrega
+  fonte, data da fonte e tipo: publicado ou premissa. Parâmetro sem
+  fonte reprova a validação, porque premissa escondida não entra.
+  O manifest registra coleta, consultas e validade de revisão para
+  o controle de frescor.</p>
+  <h2>Ingestão do microdado aberto, pronta e testada</h2>
+  <p>O arquivo oficial de sinistros da PRF traz uma linha por
+  sinistro, com colunas como <code>data_inversa</code>,
+  <code>uf</code> e <code>br</code>. O módulo
+  <code>src/rodovida_dados/ingestao.py</code> lê esse arquivo,
+  valida esquema e domínio, reprova UF fora das 27 e mês fora de 1
+  a 12, e devolve os mesmos agregados da demonstração: por UF, por
+  rodovia, por mês e dezembro contra o resto do ano. Com o arquivo
+  oficial em mãos, <code>python scripts/ingerir_prf.py
+  arquivo.csv</code> troca a fonte sem mudar o resto do pipeline.
+  Sem o arquivo, nenhum microdado é inventado.</p>
+  <h2>Conta conferida duas vezes</h2>
+  <p>DuckDB e Polars calculam o total da série por caminhos
+  independentes e divergência reprova o build. Página, relatório
+  sem JavaScript, notebook e exportações CSV e Parquet saem das
+  mesmas métricas: nenhum número é digitado à mão fora do
+  snapshot.</p>
+  <h2>Premissas explícitas</h2>
+  <ul>
+    <li>Mais de 2 milhões de infrações de velocidade é piso
+    publicado da temporada passada, não total exato.</li>
+    <li>Na demonstração, dezembro recebe fator 1,350 sobre a base
+    mensal, premissa declarada no snapshot.</li>
+    <li>A demonstração espelha a liderança da velocidade nas
+    infrações só para exercitar o ranking.</li>
+  </ul>
+  <h2>Reproduzir</h2>
+  <p><code>python scripts/reproduzir.py</code> reconstrói métricas,
+  página, relatório e exportações a partir do snapshot. O notebook
+  em <code>notebooks/</code> mostra a mesma análise célula a
+  célula.</p>
+</section>
+</main>
+<footer>
+  <p><a href="index.html">Voltar para a operação</a> ·
+  <a href="https://github.com/ManoelVictorD/rodovida-dados">Repositório</a></p>
+</footer>
+<script src="csp-report.js" defer></script>
+</body>
+</html>

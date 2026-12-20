@@ -1,0 +1,35 @@
+{
+  "ids": [
+    "conteudo",
+    "manchete",
+    "recortes",
+    "lista-recortes",
+    "dezembro",
+    "grafico-meses",
+    "veredito-dezembro",
+    "lista-premissas",
+    "explorador",
+    "dimensao-select",
+    "erro-explorador",
+    "resultado-explorador",
+    "grafico-explorador",
+    "exportar-csv",
+    "exportar-json",
+    "exportar-texto",
+    "conclusao-faixa"
+  ],
+  "titulos": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+  ],
+  "h1": 1,
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "390x844"
+  ]
+}

@@ -1,0 +1,56 @@
+dimensao;chave;valor_demo;origem
+mes;janeiro;4734;demonstracao_sintetica
+mes;fevereiro;4593;demonstracao_sintetica
+mes;março;4253;demonstracao_sintetica
+mes;abril;4205;demonstracao_sintetica
+mes;maio;4189;demonstracao_sintetica
+mes;junho;4173;demonstracao_sintetica
+mes;julho;4642;demonstracao_sintetica
+mes;agosto;4117;demonstracao_sintetica
+mes;setembro;4008;demonstracao_sintetica
+mes;outubro;4201;demonstracao_sintetica
+mes;novembro;4228;demonstracao_sintetica
+mes;dezembro;5895;demonstracao_sintetica
+uf;PE;4378;demonstracao_sintetica
+uf;SE;4307;demonstracao_sintetica
+uf;SC;4185;demonstracao_sintetica
+uf;RO;4166;demonstracao_sintetica
+uf;AP;4099;demonstracao_sintetica
+uf;CE;4068;demonstracao_sintetica
+uf;PI;3779;demonstracao_sintetica
+uf;RJ;3667;demonstracao_sintetica
+uf;MG;3424;demonstracao_sintetica
+uf;RN;3243;demonstracao_sintetica
+uf;AC;3208;demonstracao_sintetica
+uf;RS;3108;demonstracao_sintetica
+uf;ES;3106;demonstracao_sintetica
+uf;PA;2756;demonstracao_sintetica
+uf;RR;2344;demonstracao_sintetica
+uf;SP;2331;demonstracao_sintetica
+uf;MA;2214;demonstracao_sintetica
+uf;AM;2102;demonstracao_sintetica
+uf;MT;2013;demonstracao_sintetica
+uf;GO;1979;demonstracao_sintetica
+uf;PB;1958;demonstracao_sintetica
+uf;BA;1825;demonstracao_sintetica
+uf;DF;1817;demonstracao_sintetica
+uf;MS;1440;demonstracao_sintetica
+uf;AL;767;demonstracao_sintetica
+uf;PR;602;demonstracao_sintetica
+uf;TO;288;demonstracao_sintetica
+rodovia;BR-364;6018;demonstracao_sintetica
+rodovia;BR-470;5638;demonstracao_sintetica
+rodovia;BR-116;4926;demonstracao_sintetica
+rodovia;BR-230;4614;demonstracao_sintetica
+rodovia;BR-153;4457;demonstracao_sintetica
+rodovia;BR-381;4074;demonstracao_sintetica
+rodovia;BR-262;3498;demonstracao_sintetica
+rodovia;BR-163;2587;demonstracao_sintetica
+rodovia;BR-101;1532;demonstracao_sintetica
+rodovia;BR-040;1494;demonstracao_sintetica
+tipo_infracao;Excesso de velocidade;2155232;demonstracao_sintetica
+tipo_infracao;Farol apagado em rodovia;365764;demonstracao_sintetica
+tipo_infracao;Dirigir sob efeito de álcool;180835;demonstracao_sintetica
+tipo_infracao;Uso de celular ao volante;108759;demonstracao_sintetica
+tipo_infracao;Falta de cinto de segurança;99044;demonstracao_sintetica
+tipo_infracao;Ultrapassagem proibida;94763;demonstracao_sintetica

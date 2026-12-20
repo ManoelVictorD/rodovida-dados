@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IpbMK3GMoslCMa/tYOusbm5LRbFCSW/BkwKgIOpdUy4='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Relatório: Rodovida em Dados</title>
+<style>body{font-family:Verdana,Geneva,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;background:#23272e;color:#f4f1e8;line-height:1.55}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #4a5058;padding:.4rem;text-align:left}h1,h2{color:#ffffff}</style>
+</head>
+<body>
+<h1>Rodovida em Dados</h1>
+<p>Snapshot coletado em 2026-12-20 de
+Polícia Rodoviária Federal (PRF), divulgação da Operação Rodovida 2026/2027 de 11/12/2026; dados abertos da PRF como caminho de ingestão do microdado. A
+<strong>Operação Rodovida 2026/2027</strong> vai de
+<strong>11/12/2026</strong> a
+<strong>14/02/2027</strong>
+(66 dias contando o primeiro e o
+último). Dezembro foi o mês com mais sinistros em
+2024 e 2025. O excesso de velocidade
+liderou as infrações da temporada passada, com mais de
+<strong>2.000.000</strong>
+ocorrências (piso publicado, não total exato).</p>
+<h2>Recortes declarados</h2>
+<table><thead><tr><th>Recorte</th><th>Dimensão</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Sinistros por UF</td><td>mês e UF</td><td>aguardando_microdado_prf</td></tr>
+<tr><td>Sinistros por rodovia federal</td><td>rodovia</td><td>aguardando_microdado_prf</td></tr>
+<tr><td>Sinistros por mês</td><td>mes</td><td>publicado_qualitativo</td></tr>
+<tr><td>Dezembro contra o resto do ano</td><td>mes</td><td>publicado_qualitativo</td></tr>
+<tr><td>Infrações por tipo</td><td>tipo_infracao</td><td>publicado_agregado</td></tr>
+<tr><td>Infrações por UF</td><td>UF</td><td>aguardando_microdado_prf</td></tr>
+<tr><td>Janela da operação</td><td>tempo</td><td>publicado_agregado</td></tr>
+</tbody></table>
+<h2>Demonstração do pipeline (série sintética, não é dado da PRF)</h2>
+<p>Demonstração do pipeline com série sintética de semente fixa. Não é dado da PRF.</p>
+<table><thead><tr><th>Mês</th><th>Sinistros de demonstração</th></tr></thead>
+<tbody>
+<tr><td>janeiro</td><td>4734</td></tr>
+<tr><td>fevereiro</td><td>4593</td></tr>
+<tr><td>março</td><td>4253</td></tr>
+<tr><td>abril</td><td>4205</td></tr>
+<tr><td>maio</td><td>4189</td></tr>
+<tr><td>junho</td><td>4173</td></tr>
+<tr><td>julho</td><td>4642</td></tr>
+<tr><td>agosto</td><td>4117</td></tr>
+<tr><td>setembro</td><td>4008</td></tr>
+<tr><td>outubro</td><td>4201</td></tr>
+<tr><td>novembro</td><td>4228</td></tr>
+<tr><td>dezembro</td><td>5895</td></tr>
+</tbody></table>
+<h2>Premissas explícitas</h2>
+<ul>
+<li>Fato publicado é só o agregado do comunicado da PRF de 11/12/2026: janela da operação, dezembro como mês com mais sinistros em 2024 e 2025 e velocidade liderando as infrações com mais de 2 milhões na temporada passada.</li>
+<li>O valor de 2.000.000 é o piso publicado (mais de 2 milhões), não o total exato da temporada passada.</li>
+<li>Recorte que o comunicado não abre por UF, rodovia ou mês entra como aguardando microdado, nunca como zero.</li>
+<li>A série de demonstração é sintética, com semente fixa declarada, e exercita os recortes sem fingir ser dado da PRF. O caminho de ingestão do microdado aberto está pronto e testado em ingestao.py.</li>
+<li>Na demonstração, dezembro recebe fator 1,350 sobre a base mensal, premissa declarada no snapshot.</li>
+</ul>
+<h2>Conclusão</h2>
+<p>Dezembro é o mês do risco nas rodovias federais: foi o mês com mais sinistros em 2024 e em 2025, e a Operação Rodovida 2026/2027 cobre de 11/12/2026 a 14/02/2027 justamente essa janela. Na temporada passada, o excesso de velocidade sozinho passou de 2 milhões de infrações. O que falta para decidir rota, horário e fiscalização é a abertura por UF, rodovia e mês: este projeto deixa o recorte declarado, o pipeline reproduzível e a ingestão do microdado aberto da PRF pronta, sem inventar o número que a fonte ainda não publicou. Fonte: PRF, 11/12/2026.</p>
+<p>Reproduza com <code>python scripts/reproduzir.py</code>. Para
+ingerir o microdado aberto da PRF quando o arquivo oficial estiver
+em mãos: <code>python scripts/ingerir_prf.py caminho.csv</code>.</p>
+</body>
+</html>

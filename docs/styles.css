@@ -1,0 +1,132 @@
+/* Rodovida em Dados: placa de rodovia sobre asfalto.
+   Tokens: asfalto escuro, placa verde de orientação, faixa
+   amarela de pista, placa vermelha de pare e branco de faixa.
+   Ver docs/DESIGN.md. */
+:root{
+  --asfalto:#23272e; --asfalto-claro:#2e333b;
+  --placa:#14532d; --placa-clara:#1b6b3a;
+  --faixa:#e8a812; --pare:#b3231b; --pare-claro:#d64541;
+  --branco:#f4f1e8; --cinza:#c8cdd4; --linha:#4a5058;
+  --fonte-titulo:"Arial Narrow",Arial,Helvetica,sans-serif;
+  --fonte-texto:Verdana,Geneva,Tahoma,sans-serif;
+  --fonte-numero:"Courier New",Courier,monospace;
+  --raio:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--branco);font-family:var(--fonte-texto);
+  line-height:1.6;background-color:var(--asfalto);
+  background-image:linear-gradient(90deg,transparent 0,transparent 2.4rem,
+    rgba(232,168,18,.55) 2.4rem,rgba(232,168,18,.55) calc(2.4rem + 4px),
+    transparent calc(2.4rem + 4px))}
+.placa-rodovia,.cabecalho{max-width:66rem;margin:1.4rem auto 0;
+  padding:1.6rem 1.8rem;background:var(--placa);
+  border:4px solid var(--branco);border-radius:14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.placa-chapeu,.chapeu{font-family:var(--fonte-numero);
+  letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;
+  color:#ffe9a8;font-weight:bold;margin:0}
+h1{font-family:var(--fonte-titulo);font-size:clamp(2.6rem,7vw,4.4rem);
+  letter-spacing:.01em;line-height:1.02;margin:.35rem 0;color:#fff;
+  text-transform:uppercase}
+h1 span{color:#ffe9a8}
+.resumo-placa,.lide{max-width:52rem;font-size:1.05rem;color:var(--branco)}
+main{max-width:66rem;margin:0 auto;padding:1rem 1.25rem 3rem 4.4rem}
+.marcos-km{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0}
+.marcos-km a{background:var(--asfalto-claro);color:var(--branco);
+  border:2px solid var(--branco);border-radius:999px;
+  padding:.4rem .9rem;text-decoration:none;font-weight:bold;
+  font-size:.85rem;font-family:var(--fonte-numero)}
+.marcos-km a:hover,.marcos-km a:focus{background:var(--placa-clara);
+  color:#fff}
+.trecho,.folha{background:var(--asfalto-claro);border:1px solid var(--linha);
+  border-radius:var(--raio);padding:1.3rem 1.4rem;margin:1.2rem 0}
+h2{font-family:var(--fonte-titulo);font-size:1.6rem;margin:.2rem 0 .8rem;
+  text-transform:uppercase;letter-spacing:.02em;color:#fff;
+  border-bottom:3px dashed var(--faixa);padding-bottom:.4rem}
+.marco{display:inline-block;background:var(--branco);color:var(--asfalto);
+  border:2px solid var(--asfalto);border-radius:6px;
+  padding:.05rem .5rem;font-family:var(--fonte-numero);
+  font-size:.95rem;vertical-align:middle;margin-right:.4rem}
+.placas-resumo{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:1rem;margin:1rem 0}
+.placa-numero{background:var(--placa);border:3px solid var(--branco);
+  border-radius:12px;padding:1rem 1.1rem}
+.placa-numero.alerta{background:#7a5200}
+.placa-numero.pare{background:var(--pare)}
+.placa-numero b{font-family:var(--fonte-titulo);font-size:2.2rem;
+  color:#fff;display:block;line-height:1.1;text-transform:uppercase}
+.placa-numero p{margin:.5rem 0 0;color:var(--branco)}
+.recorte-linha{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;
+  border-bottom:1px dashed var(--linha);padding:.7rem 0}
+.recorte-linha b{color:#fff}
+.recorte-linha p{grid-column:1/-1;margin:0;color:var(--cinza);
+  font-size:.93rem}
+.status-recorte{font-family:var(--fonte-numero);font-size:.78rem;
+  font-weight:bold;text-transform:uppercase;border-radius:999px;
+  padding:.2rem .7rem;white-space:nowrap;align-self:start}
+.status-publicado{background:var(--placa-clara);color:#fff}
+.status-qualitativo{background:#7a5200;color:#ffe9a8}
+.status-aguardando{background:var(--pare);color:#fff}
+.dimensao-campo{display:block;font-weight:bold;margin:.7rem 0;color:#fff}
+.dimensao-campo select{display:block;width:100%;max-width:26rem;
+  margin-top:.3rem;padding:.55rem .7rem;font:inherit;
+  background:var(--asfalto);border:2px solid var(--branco);
+  border-radius:8px;color:var(--branco);min-height:44px}
+.dimensao-campo select:focus{outline:3px solid var(--faixa);
+  outline-offset:1px}
+.erro-faixa{color:#ffb3ae;font-weight:bold;min-height:1.4em}
+.veredito-faixa{border-left:6px solid var(--faixa);
+  background:rgba(232,168,18,.12);padding:.9rem 1.1rem;margin:1rem 0;
+  font-size:1.02rem}
+.conclusao-faixa{border:3px solid var(--branco);border-radius:12px;
+  background:var(--placa);padding:1rem 1.1rem;color:var(--branco)}
+.barra-linha{margin:.85rem 0}
+.barra-rotulo{display:flex;justify-content:space-between;gap:1rem;
+  font-size:.95rem;margin-bottom:.25rem;flex-wrap:wrap;
+  font-family:var(--fonte-numero);color:var(--branco)}
+.barra-rotulo b{white-space:nowrap;color:#fff}
+.barra-trilho{background:#171a1f;height:1.35rem;width:100%;
+  border:1px solid var(--linha);border-radius:4px;overflow:hidden}
+.barra{background:var(--placa-clara);height:100%;min-width:0}
+.barra.destaque{background:var(--faixa)}
+.barra.pare{background:var(--pare-claro)}
+.barra-nota{font-size:.88rem;color:var(--cinza);margin-top:.2rem}
+.exportacoes-faixa{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+button{font:inherit;font-weight:bold;cursor:pointer;min-height:44px;
+  background:var(--placa);color:#fff;border:2px solid var(--branco);
+  border-radius:8px;padding:.55rem 1rem}
+button:hover,button:focus{background:var(--placa-clara)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.nota-faixa,.nota{color:var(--cinza);font-size:.93rem}
+.ressalva-faixa{border:2px solid var(--pare-claro)}
+footer{max-width:66rem;margin:0 auto;padding:1.2rem 1.2rem 1.2rem 4.4rem;
+  border-top:3px dashed var(--faixa);color:var(--cinza)}
+a{color:#ffe9a8}
+:focus-visible{outline:3px solid var(--faixa);outline-offset:2px}
+code{font-family:var(--fonte-numero);font-size:.92em;color:#ffe9a8}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--faixa);
+  color:#23272e;padding:.6rem 1rem;font-weight:bold;z-index:10}
+.skip-link:focus{left:0}
+@media (max-width:40rem){
+  h2{font-size:1.3rem}
+  .barra-rotulo{flex-direction:column;gap:0}
+  .trecho,.folha{padding:1rem .9rem}
+  main,footer{padding-left:1.25rem}
+  .placa-rodovia,.cabecalho{margin:0;border-radius:0;border-left:0;
+    border-right:0;padding:1.2rem 1rem}
+  body{background-image:none}
+  .recorte-linha{grid-template-columns:1fr}
+}
+.carregando-faixa{font-weight:bold;color:#ffe9a8}
+.carregando-faixa-skeleton{display:grid;gap:.6rem;margin:.8rem 0}
+.carregando-faixa-skeleton span{display:block;height:1.35rem;
+  background:#171a1f;border:1px solid var(--linha);border-radius:4px;
+  animation:carregando-pulso 1.2s ease-in-out infinite alternate}
+.carregando-faixa-skeleton span:nth-child(2){width:72%}
+.carregando-faixa-skeleton span:nth-child(3){width:54%}
+@keyframes carregando-pulso{from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .carregando-faixa-skeleton span{animation:none}
+}

@@ -1,0 +1,8 @@
+chave;valor;unidade;fonte;data_fonte;tipo;nota
+operacao_inicio_aaaammdd;20261211;data AAAAMMDD;Polícia Rodoviária Federal (PRF), divulgação da Operação Rodovida 2026/2027;2026-12-11;publicado;Início da Operação Rodovida 2026/2027 nas rodovias federais
+operacao_fim_aaaammdd;20270214;data AAAAMMDD;Polícia Rodoviária Federal (PRF), divulgação da Operação Rodovida 2026/2027;2026-12-11;publicado;Fim da Operação Rodovida 2026/2027, após o Carnaval de 2027
+dezembro_anos_mais_sinistros;2;anos;Polícia Rodoviária Federal (PRF), divulgação de 11/12/2026;2026-12-11;publicado;Dezembro foi o mês com mais sinistros nas rodovias federais em 2024 e em 2025
+velocidade_infracoes_temporada_passada_piso;2000000;infrações;Polícia Rodoviária Federal (PRF), divulgação de 11/12/2026;2026-12-11;publicado;Excesso de velocidade liderou as infrações da temporada passada, com mais de 2 milhões de ocorrências. O valor aqui é o piso publicado, não o total exato
+velocidade_posicao_infracoes;1;posição;Polícia Rodoviária Federal (PRF), divulgação de 11/12/2026;2026-12-11;publicado;Primeiro lugar entre os tipos de infração da temporada passada
+demo_seed;20261220;semente;Premissa deste estudo;2026-12-20;premissa;Semente fixa do gerador determinístico de demonstração do pipeline. Dado de demonstração nunca é dado da PRF
+demo_fator_dezembro_mil;1350;milésimos;Premissa deste estudo;2026-12-20;premissa;Na demonstração, dezembro recebe fator 1,350 sobre a base mensal, só para exercitar o recorte dezembro contra o resto do ano

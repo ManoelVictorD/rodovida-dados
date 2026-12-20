@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Fontes do Rodovida em Dados: PRF, divulgação da Operação Rodovida 2026/2027 de 11/12/2026, com data de cada fato e o que ainda aguarda o microdado aberto.">
+<title>Fontes: Rodovida em Dados</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta name="theme-color" content="#14532d">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <p class="chapeu">Placa de rodovia · fontes</p>
+  <h1>Fontes</h1>
+  <nav class="marcos-km" aria-label="Seções">
+    <a href="index.html">A operação</a>
+    <a href="metodologia.html">Metodologia</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="folha">
+  <h2>De onde veio cada fato</h2>
+  <ul>
+    <li><strong>Operação Rodovida 2026/2027 de 11/12/2026 a
+    14/02/2027:</strong> Polícia Rodoviária Federal, divulgação de
+    11/12/2026. A janela de 66 dias é cálculo deste projeto,
+    contando o primeiro e o último dia.</li>
+    <li><strong>Dezembro foi o mês com mais sinistros em 2024 e em
+    2025:</strong> Polícia Rodoviária Federal, na mesma divulgação
+    de 11/12/2026. Fato qualitativo: a série mensal quantitativa
+    não foi publicada no comunicado.</li>
+    <li><strong>Excesso de velocidade liderou as infrações da
+    temporada passada, com mais de 2 milhões de
+    ocorrências:</strong> Polícia Rodoviária Federal, 11/12/2026.
+    O valor entra como piso publicado, nunca como total exato.</li>
+    <li><strong>Sinistros por UF, por rodovia e por mês:</strong>
+    não publicados no comunicado. O caminho é o microdado aberto
+    da PRF, com ingestão pronta e testada neste repositório.</li>
+    <li><strong>Série de demonstração:</strong> gerador
+    determinístico deste projeto, semente fixa declarada no
+    snapshot. Não é fonte e nunca é apresentada como dado da
+    PRF.</li>
+  </ul>
+  <p class="nota">Snapshot coletado em 20/12/2026 e versionado em
+  <code>data/raw/</code>, com fonte e data por linha e hash nas
+  métricas. Quando o balanço da operação e o microdado do período
+  saírem, o snapshot é atualizado e a análise roda de novo: o
+  controle de frescor reprova snapshot vencido.</p>
+</section>
+</main>
+<footer>
+  <p><a href="index.html">Voltar para a operação</a> ·
+  <a href="https://github.com/ManoelVictorD/rodovida-dados">Repositório</a></p>
+</footer>
+<script src="csp-report.js" defer></script>
+</body>
+</html>

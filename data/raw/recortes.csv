@@ -1,0 +1,8 @@
+recorte;dimensao;status;nota
+Sinistros por UF;mês e UF;aguardando_microdado_prf;O comunicado de 11/12/2026 não abre sinistros por UF. O recorte entra quando o microdado aberto da PRF for ingerido pelo caminho testado deste repositório
+Sinistros por rodovia federal;rodovia;aguardando_microdado_prf;O comunicado não abre sinistros por rodovia (BR). Nenhum ranking de rodovia é publicado aqui sem o microdado
+Sinistros por mês;mes;publicado_qualitativo;Dezembro foi o mês com mais sinistros em 2024 e em 2025, segundo a PRF em 11/12/2026. A série mensal quantitativa não foi publicada no comunicado
+Dezembro contra o resto do ano;mes;publicado_qualitativo;A comparação qualitativa é publicada: dezembro lidera. A razão quantitativa dezembro contra a média dos outros meses exige a série mensal do microdado
+Infrações por tipo;tipo_infracao;publicado_agregado;Excesso de velocidade liderou a temporada passada com mais de 2 milhões de ocorrências, segundo a PRF em 11/12/2026. Os demais tipos não foram quantificados no comunicado
+Infrações por UF;UF;aguardando_microdado_prf;O comunicado não abre infrações por UF. O recorte está pronto no pipeline e aguarda o microdado aberto
+Janela da operação;tempo;publicado_agregado;Operação Rodovida 2026/2027 de 11/12/2026 a 14/02/2027, segundo a PRF em 11/12/2026

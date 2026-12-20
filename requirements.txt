@@ -1,0 +1,4 @@
+# Dependências de runtime: versões fixas (lockfile simples).
+duckdb==2.0.1
+polars==2.2.0
+pyarrow==26.0.1

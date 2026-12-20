@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+data/processed/rodovida.duckdb
+data/raw/cache/
+sbom.json
+report_json.json
+.DS_Store
+tools-axe/node_modules/
+.coverage
