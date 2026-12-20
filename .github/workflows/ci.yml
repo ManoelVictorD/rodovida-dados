@@ -69,6 +69,8 @@ jobs:
           python scripts/mutation_check.py
           python scripts/check_frescor.py
           node scripts/perf-budget.mjs
+      - name: Links relativos da documentação
+        run: python scripts/verificar_links.py
       - name: Análise cross-engine + renders
         run: |
           python scripts/analyze.py
