@@ -1,60 +1,64 @@
-# Runbook de operação: Rodovida em Dados
+# Rodovida em Dados: operação durante a operação
 
-Superfície operada: painel de dados estático com pipeline de ingestão versionado. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+A Operação Rodovida 2026/2027 da PRF vai de 11/12/2026 a 14/02/2027,
+66 dias em que dezembro concentra sinistros e o excesso de velocidade
+lidera as infrações. Este painel tem prazo de validade embutido:
+depois de fevereiro, ele vira registro histórico e o texto precisa
+dizer isso. Operar bem aqui é manter o recorte honesto enquanto a
+operação acontece, e fechar o ciclo quando ela termina.
 
-## Sinais
+## O que olhar quando algo parece errado
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+- Número de infrações ou sinistros mudando sem publicação nova da
+  PRF: compare `data/metricas.json` com a saída de
+  `python3 scripts/reproduzir.py`; DuckDB e Polars conferem o mesmo
+  agregado e divergência localiza o erro em `src/calculo.py`.
+- Recorte misturando dado de demonstração com dado oficial: os
+  arquivos `data/agregados_demo.csv` são demonstração declarada e
+  nunca podem alimentar o número principal. Se alimentaram, é
+  incidente de dado, não de tela.
+- Ingestão do microdado aberto falhando em `scripts/ingerir_prf.py`:
+  o painel continua com o último recorte válido e o frescor acusa;
+  nunca preencha o buraco com estimativa sem rótulo.
+- Página respondendo e gráfico vazio: `docs/data.js` velho em
+  relação ao manifesto; regenere com
+  `python3 scripts/render_dashboard.py` e leia o diff antes de subir.
 
-## Alerta por taxa de queima
+## Frescor como sinal de saúde principal
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa_de_queima.py`:
+`scripts/check_frescor.py` e o workflow `frescor-dados.yml` reprovam
+quando a fonte passa da validade. Durante a operação, dado velho com
+site no ar é a falha silenciosa que importa: quem consulta na estrada
+precisa saber de quando é o número. Disponibilidade segue o
+`uptime.yml` horário, orçamento de erro de 1% ao mês em `docs/SLO.md`,
+com alerta por taxa de queima.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Publicar uma atualização
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+Atualize a fonte, rode `python -m pytest -q`, regenere o painel e só
+então faça o merge que dispara o `pages.yml`. Conferência pós-subida:
+abrir a demonstração, ler o período da operação no topo, o mês de
+pico e o líder de infrações, e confirmar que cada número traz fonte e
+data ao lado. Link de fonte quebrado reprova em
+`python3 scripts/verificar_links.py`.
 
-## Recuperação
+## Encerramento da temporada
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+Passado 14/02/2027, a tarefa de operação muda: congelar o recorte
+final, trocar o tempo verbal do painel para passado e registrar no
+CHANGELOG o fechamento. Painel falando "está acontecendo" depois do
+fim é defeito de operação, cobrado como qualquer outro.
 
-## Postmortem sem culpa
+## Voltar atrás
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
+Página quebrada: republicar o commit da tag boa pelo Pages, conforme
+`docs/ROLLBACK.md`. Agregado errado: correção para frente com fonte
+nova e registro público, porque número de sinistro errado já pode ter
+sido citado. Rollback nunca apaga a retificação.
 
-## Métricas por tipo de superfície
+## Escalação
 
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+Responsável pelo repositório: Manoel Victor Duarte. Divergência
+contra publicação da PRF entra como issue com link e data da fonte.
+Durante o período da operação, frescor vencido escala no mesmo dia;
+fora dele, entra na fila normal de manutenção.
