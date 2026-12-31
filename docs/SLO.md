@@ -16,3 +16,14 @@ janela longa de 24 h com janela curta de 1 h é incidente; 3 ou mais
 em 72 h com 6 h é correção priorizada; 1 ou mais em 30 dias com 72 h
 revisa o orçamento. Cálculo executável em `scripts/taxa_de_queima.py` e regra completa
 em `docs/RUNBOOK.md`.
+
+## Caixa-preta e caixa-branca em 31/12/2026
+
+Referência: Google SRE Book, capítulo Monitoring Distributed
+Systems. Sintoma caixa-preta deste produto: a página de resultados abrir com dezembro, velocidade e recorte declarado. Sinal
+caixa-branca correspondente: o manifesto da fonte, o frescor do conjunto e as métricas processadas versionadas. Chamado imediato só quando o
+sintoma atinge quem usa ou quando a causa iminente está nomeada e
+bem definida; detalhe interno sem sintoma vai para painel e
+registro de investigação, sem chamado por cada variação interna.
+Falha escondida por repetição automática conta como causa a
+investigar no sinal interno, mesmo com a tela ainda respondendo.
