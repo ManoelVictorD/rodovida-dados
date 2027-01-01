@@ -145,3 +145,29 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 Base 280319792f834b1589810ff756f71df9d1572744. A análise usa microdado aberto e agregado da PRF, com recorte declarado quando a fonte ainda não entregou tudo.
 
 ESP-08 N/A: página de resultados e notebooks, nenhuma janela desktop com dado sensível, Electron e Tauri ausentes. ESP-09 N/A: radar de velocidade da rodovia é fonte estatística, não aparelho deste projeto conversando em rede. ESP-10 PASSA: sintoma externo é a página não abrir ou mostrar número sem recorte; sinal interno é manifesto da fonte, frescor e métricas processadas em docs/SLO.md. ESP-11 N/A: sem conta, cadastro ou rota sobre pessoa. ESP-12 PASSA: padrão Python e JavaScript em docs/CODIFICACAO-SEGURA.md com ruff configurado no pyproject.toml; dependência ws das ferramentas de teste elevada de 8.23.3 para 8.23.4 no lockfile. ESP-13 N/A: agregado aberto sem titular identificado e sem operador. ESP-14 PASSA: MC/DC em tests/test_a200_especialistas.py provando que série de 12 meses e valores não negativos decidem a comparação de dezembro.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+Performance, ESP-15, N/A: índice, metodologia, fontes e relatório são texto, tabela e gráfico desenhado; busca sem imagem de conteúdo nas páginas, restando baseline visual fora delas.
+
+Acessibilidade, ESP-16, PASSA conferida: cada página tem título descritivo e único, índice do risco de dezembro, metodologia, fontes e relatório nomeados separadamente, sem dado pessoal em título algum.
+
+Código limpo, ESP-17, PASSA aplicada: check-links declara o arquivo ilegível pulado; o frame-buster já justificava a captura no lugar e foi a única outra captura silenciosa da varredura, incluindo scripts e páginas.
+
+Documentação, ESP-18, PASSA aplicada: .env.example novo registra que nenhuma variável de produto é lida, só CI do Actions e PYTHONPATH interno do script de mutação; proteção de .env acrescentada ao .gitignore, que só tinha ambiente virtual.
+
+Supply chain, ESP-19, PASSA conferida: dependency review em pull request com fail-on-severity high e action fixada pelo SHA completo 2031cfc080254a8a887f58cffee85186f0e49e48.
+
+Observabilidade, ESP-20, PASSA aplicada: critério de chamado próprio do dado de sinistro no SLO, afirmação sem sustentação com providência imediata e manchete errada juntos; microdado aguardado fica em registro.
+
+Dados e IA, ESP-21, N/A nomeado: o notebook é estatística descritiva reproduzível sobre o agregado aberto da PRF, com validação de parâmetros e recortes, sem treino, inferência, embedding ou biblioteca de modelo; sem modelo, sem esquema de treino ou serviço.

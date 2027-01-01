@@ -27,3 +27,13 @@ bem definida; detalhe interno sem sintoma vai para painel e
 registro de investigação, sem chamado por cada variação interna.
 Falha escondida por repetição automática conta como causa a
 investigar no sinal interno, mesmo com a tela ainda respondendo.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Dado de sinistro pede respeito e precisão. Chama-se uma pessoa só
+com o trio completo: o recorte publicado passa a afirmar número que
+o agregado da PRF não sustenta ou a página cai para quem lê, há
+providência imediata (corrigir o recorte, reverter a entrega ou
+retirar a afirmação) e o impacto é visível, como manchete errada
+sobre dezembro nas rodovias. Microdado ainda aguardado, recorte em
+espera e variação de baseline visual ficam em registro e painel.

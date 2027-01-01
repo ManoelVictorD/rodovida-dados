@@ -15,3 +15,6 @@ tools-axe/node_modules/
 .coverage
 
 .ruff_cache/
+.env
+.env.*
+!.env.example
